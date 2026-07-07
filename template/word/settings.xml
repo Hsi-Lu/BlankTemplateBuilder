@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  Document settings. Every value here would otherwise be filled from an
+  application or locale fallback:
+
+  * No w:attachedTemplate - that element is the external template
+    dependency this project exists to avoid (also enforced by build.py).
+  * w:defaultTabStop - Word falls back to 720 twips (0.5"), LibreOffice
+    to a locale-dependent metric value.
+  * w:decimalSymbol / w:listSeparator - locale fallbacks that affect
+    decimal tab alignment and field/formula parsing.
+  * compatibilityMode 15 selects the current (Word 2013+) layout
+    algorithms instead of a legacy emulation mode.
+
+  Child element order follows the CT_Settings schema sequence.
+-->
+<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:zoom w:percent="100"/>
+  <w:defaultTabStop w:val="720"/>
+  <w:characterSpacingControl w:val="doNotCompress"/>
+  <w:footnotePr>
+    <w:pos w:val="pageBottom"/>
+    <w:numFmt w:val="decimal"/>
+    <w:numStart w:val="1"/>
+    <w:numRestart w:val="continuous"/>
+    <!-- ids -1 and 0 are the separator definitions in footnotes.xml -->
+    <w:footnote w:id="-1"/>
+    <w:footnote w:id="0"/>
+  </w:footnotePr>
+  <w:endnotePr>
+    <w:pos w:val="docEnd"/>
+    <w:numFmt w:val="lowerRoman"/>
+    <w:numStart w:val="1"/>
+    <w:numRestart w:val="continuous"/>
+    <w:endnote w:id="-1"/>
+    <w:endnote w:id="0"/>
+  </w:endnotePr>
+  <w:compat>
+    <w:compatSetting w:name="compatibilityMode"
+                     w:uri="http://schemas.microsoft.com/office/word"
+                     w:val="15"/>
+    <w:compatSetting w:name="overrideTableStyleFontSizeAndJustification"
+                     w:uri="http://schemas.microsoft.com/office/word"
+                     w:val="1"/>
+    <w:compatSetting w:name="enableOpenTypeFeatures"
+                     w:uri="http://schemas.microsoft.com/office/word"
+                     w:val="1"/>
+    <w:compatSetting w:name="doNotFlipMirrorIndents"
+                     w:uri="http://schemas.microsoft.com/office/word"
+                     w:val="1"/>
+    <w:compatSetting w:name="differentiateMultirowTableHeaders"
+                     w:uri="http://schemas.microsoft.com/office/word"
+                     w:val="1"/>
+  </w:compat>
+  <w:decimalSymbol w:val="."/>
+  <w:listSeparator w:val=","/>
+</w:settings>
