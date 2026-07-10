@@ -56,6 +56,10 @@ The template therefore pins:
 | Decimal symbol / list separator (locale) | `w:decimalSymbol`, `w:listSeparator` |
 | Layout algorithm generation | `compatibilityMode` 15 |
 | List bullet glyphs, fonts and indents | `numbering.xml`, all 9 levels |
+| Lists created by users | `List Bullet` / `List Number` style families linked to pinned numbering (see below) |
+| Table formatting | `Normal Table` defaults + `Table Grid` style with literal borders |
+| Styles auto-applied by app features (TOC fields, comments, endnotes, page numbers, placeholders) | explicit definitions in `styles.xml` |
+| Theme/style-set switching in Word's Design tab | `w:styleLockTheme` + `w:styleLockQFSet` |
 | Footnote/endnote separators | `footnotes.xml` / `endnotes.xml` |
 | Font substitution quality on missing fonts | PANOSE/signature data in `fontTable.xml` |
 
@@ -69,7 +73,60 @@ Two deliberate design rules:
   `w:attachedTemplate` and `w:linkStyles`.
 
 Omission is only allowed where the ECMA-376 spec itself defines the default
-value (spec defaults are portable; *application* defaults are not).
+value (spec defaults are portable; *application* defaults are not). Do NOT
+try to specify every element the schema allows: each extra setting is another
+cross-application compatibility surface, and settings with spec-defined
+defaults gain nothing from being restated.
+
+## Standardized lists: use styles, not the list galleries
+
+The Bullet Library / Numbering Library / Multilevel List galleries in the
+application UI are **not stored in the document or template** - they are
+application resources (plus a per-user MRU). A template cannot replace,
+restrict or reorder them, and when a user picks a gallery preset the
+application synthesizes a *new*, application-defined numbering definition
+that bypasses everything pinned here.
+
+The transportable alternative shipped in this template:
+
+* Paragraph styles `List Bullet` / `List Bullet 2` / `List Bullet 3` and
+  `List Number` / `List Number 2` / `List Number 3` are bound to the pinned
+  definitions in `numbering.xml` (the numbering levels link back via
+  `w:pStyle`, so style and numbering always stay paired).
+* Users pick these from the style gallery/pane like any other style; bullets,
+  numbers, fonts and indents then come from the template on every platform.
+* The toolbar list buttons still work and still produce app-defined lists -
+  that cannot be disabled by markup alone. To actually enforce styles-only
+  formatting, enable Word's formatting restrictions (Review > Restrict
+  Editing > "Limit formatting to a selection of styles"; stored as
+  `w:documentProtection` plus per-style `w:locked` flags). This is not
+  enabled by default here because enforcement is intrusive and LibreOffice
+  support for it is partial.
+* `w:styleLockTheme` and `w:styleLockQFSet` are set, which disables Word's
+  Design-tab theme and style-set switchers - the two other one-click ways
+  users can re-map document-wide formatting. LibreOffice ignores these flags
+  and drops them when it saves a document (Word-only protection).
+
+## What a template can and cannot control
+
+Template-controllable (all covered here): styles of every kind (paragraph,
+character, table, numbering), numbering definitions, section/page geometry,
+default fonts and languages, footnote/endnote separators and numbering,
+document settings, font-substitution metadata, document properties.
+
+Template-controllable but deliberately not shipped: a theme part (avoided in
+favor of literal values), font embedding (licensing-dependent), header/footer
+parts (add when actual content is needed), and **building blocks** (Quick
+Parts, cover pages, watermark gallery entries). Building blocks live in a
+glossary part (`word/glossary/document.xml`) inside a template; ship one only
+when you have real content to standardize. Note that Word's built-in cover
+page/watermark galleries come from its own locale-specific
+`Building Blocks.dotx` and cannot be suppressed from a template.
+
+Not controllable from any file: the application's list/table/text-box
+galleries, autocorrect and autoformat behavior (smart quotes, auto-lists),
+proofing tools, and the definitions the application uses when it synthesizes
+new formatting objects (e.g. gallery lists).
 
 ## Lint checks (run on every build)
 
