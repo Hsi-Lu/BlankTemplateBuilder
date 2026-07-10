@@ -95,6 +95,12 @@ The transportable alternative shipped in this template:
   `w:pStyle`, so style and numbering always stay paired).
 * Users pick these from the style gallery/pane like any other style; bullets,
   numbers, fonts and indents then come from the template on every platform.
+* Naming caveat: LibreOffice maps built-in Word style names to its own UI
+  names on import - `List Bullet` shows up as "List 1" and `List Number` as
+  "Numbering 1" in Writer's style list. The formatting still comes from the
+  template; only the display name differs. Typing the Word name into
+  Writer's style box would create a new empty style, so apply them from the
+  styles sidebar instead.
 * The toolbar list buttons still work and still produce app-defined lists -
   that cannot be disabled by markup alone. To actually enforce styles-only
   formatting, enable Word's formatting restrictions (Review > Restrict
