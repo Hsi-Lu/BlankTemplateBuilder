@@ -101,6 +101,17 @@ The transportable alternative shipped in this template:
   template; only the display name differs. Typing the Word name into
   Writer's style box would create a new empty style, so apply them from the
   styles sidebar instead.
+* Mixing bullet and number per level: pick the style for the look you want
+  at each depth - the two families form a matrix ({bullet, number} x
+  {level 1..3}) and share the same indent grid (360/720/1080 twips), so any
+  combination nests cleanly. An OOXML numbering level has exactly one fixed
+  format, so "user's choice per level" is expressed by picking the style,
+  never by one configurable list. Because the families are separate list
+  instances, interleaving bullets does not disturb numbering (1., 2.,
+  bullets, 3. continues). Sub-level numbering (a., b.) restarts only when
+  its own parent number advances; users can force a restart with Word's
+  "Restart at 1", which creates an override that still references the
+  pinned definition - fidelity is preserved.
 * The toolbar list buttons still work and still produce app-defined lists -
   that cannot be disabled by markup alone. To actually enforce styles-only
   formatting, enable Word's formatting restrictions (Review > Restrict
