@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  Font table. Declares every font referenced by the template with its
+  PANOSE classification, family, pitch and unicode/codepage signatures so
+  that platforms lacking a font can substitute the closest metric match
+  (e.g. Liberation Sans for Arial on Linux) instead of an arbitrary one.
+
+  Symbol, Courier New and Wingdings are referenced by the bullet list
+  levels in numbering.xml.
+-->
+<w:fonts xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:font w:name="Arial">
+    <w:panose1 w:val="020B0604020202020204"/>
+    <w:charset w:val="00"/>
+    <w:family w:val="swiss"/>
+    <w:pitch w:val="variable"/>
+    <w:sig w:usb0="E0002EFF" w:usb1="C000785B" w:usb2="00000009" w:usb3="00000000"
+           w:csb0="000001FF" w:csb1="00000000"/>
+  </w:font>
+  <w:font w:name="Symbol">
+    <w:panose1 w:val="05050102010706020507"/>
+    <w:charset w:val="02"/>
+    <w:family w:val="roman"/>
+    <w:pitch w:val="variable"/>
+    <w:sig w:usb0="00000000" w:usb1="10000000" w:usb2="00000000" w:usb3="00000000"
+           w:csb0="80000000" w:csb1="00000000"/>
+  </w:font>
+  <w:font w:name="Courier New">
+    <w:panose1 w:val="02070309020205020404"/>
+    <w:charset w:val="00"/>
+    <w:family w:val="modern"/>
+    <w:pitch w:val="fixed"/>
+    <w:sig w:usb0="E0002EFF" w:usb1="C0007843" w:usb2="00000009" w:usb3="00000000"
+           w:csb0="000001FF" w:csb1="00000000"/>
+  </w:font>
+  <w:font w:name="Wingdings">
+    <w:panose1 w:val="05000000000000000000"/>
+    <w:charset w:val="02"/>
+    <w:family w:val="auto"/>
+    <w:pitch w:val="variable"/>
+    <w:sig w:usb0="00000000" w:usb1="10000000" w:usb2="00000000" w:usb3="00000000"
+           w:csb0="80000000" w:csb1="00000000"/>
+  </w:font>
+</w:fonts>

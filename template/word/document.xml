@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  Main document part. A blank template: one empty paragraph plus fully
+  explicit section properties. Never rely on the application's default
+  paper size (it is locale-dependent: Letter in en-US, A4 elsewhere).
+-->
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:body>
+    <w:p/>
+    <w:sectPr>
+      <!-- A4 portrait, in twentieths of a point (twips). -->
+      <w:pgSz w:w="11906" w:h="16838"/>
+      <!-- 1 inch margins on all sides; header/footer at 0.5 inch. -->
+      <w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"
+               w:header="720" w:footer="720" w:gutter="0"/>
+      <w:cols w:space="720"/>
+      <w:docGrid w:linePitch="360"/>
+    </w:sectPr>
+  </w:body>
+</w:document>
