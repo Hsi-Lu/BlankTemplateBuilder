@@ -528,6 +528,26 @@
     </w:pPr>
   </w:style>
 
+  <!-- ===== Flexible mixed-format list =====
+       One style, one numId (abstractNumId 4 in numbering.xml) whose
+       levels alternate bullet/decimal formats. Apply this style once at
+       the top level, then use Tab / Shift+Tab (Increase/Decrease List
+       Level) to move between levels while typing - the visual format at
+       each depth comes from the level definition, so a bullet at level 1
+       and decimal numbers at level 2 both work from the same style. -->
+  <w:style w:type="paragraph" w:styleId="ListCombo">
+    <w:name w:val="List Combo"/>
+    <w:basedOn w:val="Normal"/>
+    <w:uiPriority w:val="99"/>
+    <w:qFormat/>
+    <w:pPr>
+      <w:numPr>
+        <w:numId w:val="5"/>
+      </w:numPr>
+      <w:contextualSpacing/>
+    </w:pPr>
+  </w:style>
+
   <!-- ===== Field-generated content (TOC) ===== -->
   <w:style w:type="paragraph" w:styleId="TOCHeading">
     <w:name w:val="TOC Heading"/>

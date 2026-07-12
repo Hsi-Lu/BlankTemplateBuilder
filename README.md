@@ -56,7 +56,7 @@ The template therefore pins:
 | Decimal symbol / list separator (locale) | `w:decimalSymbol`, `w:listSeparator` |
 | Layout algorithm generation | `compatibilityMode` 15 |
 | List bullet glyphs, fonts and indents | `numbering.xml`, all 9 levels |
-| Lists created by users | `List Bullet` / `List Number` style families linked to pinned numbering (see below) |
+| Lists created by users | `List Bullet` / `List Number` style families and the mixed-format `List Combo` style, all linked to pinned numbering (see below) |
 | Table formatting | `Normal Table` defaults + `Table Grid` style with literal borders |
 | Styles auto-applied by app features (TOC fields, comments, endnotes, page numbers, placeholders) | explicit definitions in `styles.xml` |
 | Theme/style-set switching in Word's Design tab | `w:styleLockTheme` + `w:styleLockQFSet` |
@@ -101,17 +101,41 @@ The transportable alternative shipped in this template:
   template; only the display name differs. Typing the Word name into
   Writer's style box would create a new empty style, so apply them from the
   styles sidebar instead.
-* Mixing bullet and number per level: pick the style for the look you want
-  at each depth - the two families form a matrix ({bullet, number} x
-  {level 1..3}) and share the same indent grid (360/720/1080 twips), so any
-  combination nests cleanly. An OOXML numbering level has exactly one fixed
-  format, so "user's choice per level" is expressed by picking the style,
-  never by one configurable list. Because the families are separate list
-  instances, interleaving bullets does not disturb numbering (1., 2.,
+* Mixing bullet and number per level, style-per-depth approach: pick the
+  style for the look you want at each depth - the two families form a
+  matrix ({bullet, number} x {level 1..3}) and share the same indent grid
+  (360/720/1080 twips), so any combination nests cleanly by switching
+  styles as you move between levels. Because the families are separate
+  list instances, interleaving bullets does not disturb numbering (1., 2.,
   bullets, 3. continues). Sub-level numbering (a., b.) restarts only when
   its own parent number advances; users can force a restart with Word's
   "Restart at 1", which creates an override that still references the
   pinned definition - fidelity is preserved.
+* Mixing bullet and number per level, single-list approach: `List Combo`
+  (`ListCombo`) is one style backed by one list (`numId` 5, `abstractNumId`
+  4) whose levels alternate bullet/decimal/bullet/decimal.../ Apply the
+  style once, then use Tab / Shift+Tab (Increase/Decrease List Level) to
+  move between levels while typing - level 1 renders as a bullet, level 2
+  as `1.`/`2.`/`3.`, level 3 back to a bullet, and so on, with the decimal
+  counter restarting under each new parent bullet (`w:lvlRestart`). This is
+  the more general answer to "can a user get a bullet at one level and
+  numbers at the next": an OOXML level's format is still fixed once
+  authored (a level cannot itself be "bullet or number, whichever the user
+  later wants"), but nothing requires every level in one definition to
+  share a format, so the definition itself can encode any level/format
+  sequence you choose. Extend or reorder the alternation in `numbering.xml`
+  to fit your needs, or add another `abstractNum` for a different sequence
+  (e.g. number-then-bullet) alongside a second style.
+* For a combination not covered by any shipped style, the portable way for
+  a user to build one ad hoc is the app's own list-editing dialog (Word:
+  Format > Bullets & Numbering > Define New Multilevel List; LibreOffice:
+  Format > Bullets and Numbering, "Position"/"Customize" tabs). This
+  writes a concrete, literal-valued level definition straight into the
+  document's own `numbering.xml` - unlike the gallery *thumbnails*
+  discussed below, the *result* of using this dialog is fully portable
+  data in the document, not an application default. It just won't be one
+  of the pre-defined, template-provided combinations, so keep to literal
+  fonts/colors while authoring it.
 * The toolbar list buttons still work and still produce app-defined lists -
   that cannot be disabled by markup alone. To actually enforce styles-only
   formatting, enable Word's formatting restrictions (Review > Restrict
